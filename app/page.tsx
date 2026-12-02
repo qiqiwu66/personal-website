@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { PhotoFan } from "@/components/PhotoFan"
 
 const ALANA_PHOTOS = [
@@ -9,9 +10,7 @@ const ALANA_PHOTOS = [
 export default function Home() {
   return (
     <div className="px-12 pt-12 flex flex-col h-full relative">
-<p style={{ fontSize: 24, lineHeight: 1.6 }} className="text-stone-900">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa.
-      </p>
+<p style={{ fontSize: 26, lineHeight: 1.7 }} className="text-stone-900">Heya! I'm Alana. I love bringing people together and finding joy in the small details of life. Right now, I design for transparent health insurance at <Link href="https://yuzu.health/" target="_blank" rel="noopener noreferrer" className="themed-link">Yuzu</Link>, host whimsical events, and <Link href="https://alanawu.substack.com/" target="_blank" rel="noopener noreferrer" className="themed-link">collect observations</Link> on day to day life. Next, I'm excited for blindfolded dinners, city wide hide & seek, and paint brush dueling. You can spot me cooking with friends, going on long walks without my phone, or painting random objects I find on the street.</p>
 
       <div className="mt-auto pt-8">
         <PhotoFan photos={ALANA_PHOTOS} />
