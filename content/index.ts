@@ -193,29 +193,7 @@ export const sections: Section[] = [
           ],
         },
       },
-      {
-        title: "Crab night",
-        detail: {
-          intro: "I realized I hadn't had fresh crab in 6 years, so I bought live crabs and cooked them with friends.",
-          images: [
-            "/images/gathering/crab-night/3.jpeg",
-            "/images/gathering/crab-night/1.jpeg",
-            "/images/gathering/crab-night/2.jpeg",
-          ],
-        },
-      },
-      {
-        title: "Bento swap picnic",
-        detail: {
-          intro: "Friends & I made bentos Secret Santa style, swapped them, and picniced in the park. I don't have photos of us, but here are some other lovely folks that were in Central Park.",
-          images: [
-            "/images/gathering/bento/1.jpeg",
-            "/images/gathering/bento/2.jpeg",
-            "/images/gathering/bento/3.jpeg",
-            "/images/gathering/bento/4.jpeg",
-          ],
-        },
-      },
+
       {
         title: "Build a giant newsprint city",
         detail: {
