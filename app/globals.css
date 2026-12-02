@@ -115,10 +115,31 @@ body {
   background-position: 0 calc(100% - 4px);
   background-size: 100% 2px;
   background-repeat: repeat-x;
-  transition: opacity 0.1s;
 }
-.themed-link:hover {
-  opacity: 0.7;
+
+.photo-hover {
+  position: relative;
+  cursor: pointer;
+}
+.photo-hover-img {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 292px !important;
+  max-width: none !important;
+  height: auto;
+  border-radius: var(--radius);
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+}
+.photo-hover:hover .photo-hover-img {
+  display: block;
+}
+.photo-hover-img--lg {
+  width: 336px !important;
 }
 
 @layer utilities {
