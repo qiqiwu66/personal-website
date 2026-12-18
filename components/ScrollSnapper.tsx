@@ -68,7 +68,7 @@ export function ScrollSnapper() {
       if (!isSnapping.current) doSnap()
     }
 
-    if ("onscrollend" in main) {
+    if ("onscrollend" in window) {
       main.addEventListener("scrollend", onScrollEnd)
       return () => {
         main.removeEventListener("scrollend", onScrollEnd)
