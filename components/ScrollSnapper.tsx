@@ -3,10 +3,14 @@
 import { useEffect, useRef } from "react"
 
 const THRESHOLD = 300
-const SNAP_DURATION = 650 // ms
+const SNAP_DURATION = 550 // ms
 
 function easeInOutSine(t: number) {
   return -(Math.cos(Math.PI * t) - 1) / 2
+}
+
+function ease(t: number) {
+  return 0.35 * t + 0.65 * easeInOutSine(t)
 }
 
 function getSnapPoints(main: HTMLElement) {
@@ -34,7 +38,7 @@ export function ScrollSnapper() {
       const frame = (now: number) => {
         const elapsed = now - startTime
         const progress = Math.min(elapsed / SNAP_DURATION, 1)
-        main.scrollTop = startTop + distance * easeInOutSine(progress)
+        main.scrollTop = startTop + distance * ease(progress)
 
         if (progress < 1) {
           rafId.current = requestAnimationFrame(frame)
