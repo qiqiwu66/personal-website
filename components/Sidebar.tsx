@@ -34,7 +34,7 @@ export function Sidebar() {
   }, [isHome])
 
   const scrollTo = (slug: string) => {
-    document.getElementById(slug)?.scrollIntoView({ behavior: "smooth", block: "start" })
+    document.getElementById(slug)?.scrollIntoView({ behavior: "instant", block: "start" })
   }
 
   return (
@@ -46,7 +46,7 @@ export function Sidebar() {
         <button
           className="flex items-center gap-2.5 hover:opacity-70 transition-opacity"
           onClick={() => isHome
-            ? document.querySelector("main")?.scrollTo({ top: 0, behavior: "smooth" })
+            ? document.querySelector("main")?.scrollTo({ top: 0, behavior: "instant" })
             : (window.location.href = "/")
           }
         >

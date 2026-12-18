@@ -57,7 +57,6 @@ export const sections: Section[] = [
             "/images/gathering/cozy-sundays/3.jpg",
             "/images/gathering/cozy-sundays/4.png",
             "/images/gathering/cozy-sundays/5.jpg",
-            "/images/gathering/cozy-sundays/6.jpg",
             "/images/gathering/cozy-sundays/7.jpeg",
             "/images/gathering/cozy-sundays/8.webp",
           ],

@@ -129,10 +129,16 @@ body {
     color-mix(in srgb, var(--color-muted) 75%, transparent),
     color-mix(in srgb, var(--color-muted) 75%, transparent)
   );
+  background-position: 0 calc(100% - 2px);
   transition: color 0.15s ease;
 }
 .themed-link--solid:hover {
   color: var(--color-muted);
+}
+
+.themed-link--thin {
+  background-size: 100% 1px;
+  background-position: 0 calc(100% - 3px);
 }
 
 .footer-link {

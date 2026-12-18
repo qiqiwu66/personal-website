@@ -56,11 +56,11 @@ export function DetailView({ item }: { item: DetailItem }) {
       {detail.intro && (
         <p className="text-body mb-5 whitespace-pre-line">
           {detail.introLink
-            ? (() => { const parts = detail.intro!.split(detail.introLink!.text); return <>{parts[0]}<a href={detail.introLink!.href} target="_blank" rel="noopener noreferrer" className="themed-link">{detail.introLink!.text}</a>{parts[1]}</> })()
+            ? (() => { const parts = detail.intro!.split(detail.introLink!.text); return <>{parts[0]}<a href={detail.introLink!.href} target="_blank" rel="noopener noreferrer" className="themed-link themed-link--solid themed-link--thin">{detail.introLink!.text}</a>{parts[1]}</> })()
             : detail.intro}
           {detail.bodyText && (
             <><br />{detail.bodyTextLink
-              ? (() => { const parts = detail.bodyText!.split(detail.bodyTextLink!.text); return <>{parts[0]}<a href={detail.bodyTextLink!.href} target="_blank" rel="noopener noreferrer" className="themed-link">{detail.bodyTextLink!.text}</a>{parts[1]}</> })()
+              ? (() => { const parts = detail.bodyText!.split(detail.bodyTextLink!.text); return <>{parts[0]}<a href={detail.bodyTextLink!.href} target="_blank" rel="noopener noreferrer" className="themed-link themed-link--solid themed-link--thin">{detail.bodyTextLink!.text}</a>{parts[1]}</> })()
               : detail.bodyTextBold
               ? (() => { const parts = detail.bodyText!.split(detail.bodyTextBold!); return <>{parts[0]}<strong>{detail.bodyTextBold}</strong>{parts[1]}</> })()
               : detail.bodyText}</>
@@ -78,7 +78,7 @@ export function DetailView({ item }: { item: DetailItem }) {
       {detail.links && detail.links.length > 0 && (
         <ul className="mb-5 space-y-1">
           {detail.links.map((link, i) => (
-            <li key={i}><a href={link.href} target="_blank" rel="noopener noreferrer" className="text-body themed-link">{link.text}</a></li>
+            <li key={i}><a href={link.href} target="_blank" rel="noopener noreferrer" className="text-body themed-link themed-link--solid themed-link--thin">{link.text}</a></li>
           ))}
         </ul>
       )}
