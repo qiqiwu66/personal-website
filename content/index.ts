@@ -44,7 +44,6 @@ export const sections: Section[] = [
     items: [
       {
         title: "Cozy Sundays",
-        subtitle: "Biweekly, work on things you love",
         detail: {
           description: "A biweekly gathering to work on things you love but struggle to make time for",
           intro: "I host Cozy Sundays, a biweekly gathering to work on the things you love but struggle to make time for.",
@@ -81,11 +80,10 @@ export const sections: Section[] = [
       },
       {
         title: "Reading club",
-        subtitle: "Weekly, with friends",
         detail: {
           description: "A weekly reading club with friends",
           intro: "I host a weekly reading club with friends. The amount of reading vs conversing varies by day.",
-          bodyText: "I keep forgetting to take photos of us. We're too busy reading. Here's some bread I made for us instead.",
+          bodyText: "I keep forgetting to take photos of us. We're too busy reading. Here's some sourdough I made for us instead.",
           images: ["/images/gathering/reading-club/1.jpeg"],
         },
       },
@@ -225,7 +223,7 @@ export const sections: Section[] = [
         title: "Sticky note questions in public spaces",
         detail: {
           intro: "For several years, I've put up questions in public spaces & left sticky notes for people to respond with.\nThe answers have been beautiful, hilarious, and sad.",
-          images: Array.from({ length: 16 }, (_, i) => `/images/questions/sticky-questions/${i + 1}.jpeg`),
+          images: Array.from({ length: 13 }, (_, i) => `/images/questions/sticky-questions/${i + 1}.jpeg`),
         },
       },
       {
@@ -274,7 +272,6 @@ export const sections: Section[] = [
         detail: {
           intro: "I asked people \"for you, what's a food that has a memory associated with it?\" and sketched out each response.",
           images: ["/images/questions/food-memories/1.jpeg"],
-          video: "/videos/food-memories.mov",
         },
       },
     ],
@@ -334,6 +331,7 @@ export const sections: Section[] = [
     items: [
       { src: "/images/painting/1.jpeg", caption: "" },
       { src: "/images/painting/2.jpeg", caption: "" },
+      { src: "/images/painting/16.jpg", caption: "" },
       { src: "/images/painting/3.jpeg", caption: "" },
       { src: "/images/painting/4.jpeg", caption: "" },
       { src: "/images/painting/5.jpeg", caption: "" },

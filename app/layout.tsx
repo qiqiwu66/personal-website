@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
 import { Mukta, Sono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { Mail, Rss } from "lucide-react"
 import { Sidebar } from "@/components/Sidebar"
 import { BrushCanvas } from "@/components/BrushCanvas"
+import { ScrollSnapper } from "@/components/ScrollSnapper"
 import "./globals.css"
 
 const mukta = Mukta({
@@ -25,13 +27,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${mukta.variable} ${sono.variable} h-full`}>
-      <body className="h-full flex flex-col md:flex-row font-[family-name:var(--font-mukta)] antialiased overscroll-none">
+    <html lang="en" className={`${mukta.variable} ${sono.variable}`}>
+      <body className="h-screen overflow-hidden flex flex-col md:flex-row font-[family-name:var(--font-mukta)] antialiased">
         <Sidebar />
-        <main className="flex-1 md:overflow-y-auto overscroll-none relative z-[2]">
-          {children}
+        <main className="flex-1 relative z-[2] pr-10 md:ml-56 flex flex-col overflow-y-auto">
+          <div className="flex-1">{children}</div>
+          <footer style={{ borderTop: "1px solid var(--border)", color: "var(--color-muted)" }} className="px-12 py-10 flex flex-row items-center gap-8 text-sm flex-shrink-0">
+            <span>Thanks for stopping by!</span>
+            <a href="https://www.linkedin.com/in/alana-wu/" target="_blank" rel="noopener noreferrer" className="footer-link flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
+            <a href="https://alanawu.substack.com/" target="_blank" rel="noopener noreferrer" className="footer-link flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 5H2v3.5h20V5zM2 10.5V19l10-4.5 10 4.5v-8.5H2zM22 3H2v1h20V3z"/></svg><span>Substack</span></a>
+            <a href="mailto:alana.t.wu@gmail.com" className="footer-link flex items-center gap-1.5"><Mail size={14} /><span>alana.t.wu@gmail.com</span></a>
+          </footer>
         </main>
         <BrushCanvas />
+        <ScrollSnapper />
         <Analytics />
       </body>
     </html>

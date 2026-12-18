@@ -77,7 +77,7 @@ export function Gallery({ items, natural, intro, introItems }: { items: GalleryI
                 {[introItems.slice(0, Math.ceil(introItems.length / 2)), introItems.slice(Math.ceil(introItems.length / 2))].map((col, ci) => (
                   <ul key={ci} className="space-y-0.5">
                     {col.map((item, i) => (
-                      <li key={i} className="text-small-muted">– {item}</li>
+                      <li key={i} className="text-body-muted">– {item}</li>
                     ))}
                   </ul>
                 ))}

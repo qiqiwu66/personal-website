@@ -60,10 +60,17 @@ body {
   to   { transform: rotate(3240deg); }
 }
 
-html,
+html {
+  overflow-x: clip;
+}
+
+section[id] + section[id] {
+  border-top: 1px solid var(--border);
+}
+
 body {
-  height: 100%;
   overscroll-behavior: none;
+  overflow-x: clip;
 }
 
 /* sidebar text overrides for dark themes */
@@ -117,29 +124,28 @@ body {
   background-repeat: repeat-x;
 }
 
-.photo-hover {
-  position: relative;
-  cursor: pointer;
+.themed-link--solid {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--color-muted) 75%, transparent),
+    color-mix(in srgb, var(--color-muted) 75%, transparent)
+  );
+  transition: color 0.15s ease;
 }
-.photo-hover-img {
-  display: none;
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 292px !important;
-  max-width: none !important;
-  height: auto;
-  border-radius: var(--radius);
-  pointer-events: none;
-  z-index: 9999;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+.themed-link--solid:hover {
+  color: var(--color-muted);
 }
-.photo-hover:hover .photo-hover-img {
-  display: block;
+
+.footer-link {
+  text-decoration: none;
 }
-.photo-hover-img--lg {
-  width: 336px !important;
+.footer-link span {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--color-muted) 75%, transparent),
+    color-mix(in srgb, var(--color-muted) 75%, transparent)
+  );
+  background-position: 0 calc(100% - 2px);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
 }
 
 @layer utilities {

@@ -1,5 +1,10 @@
 import Link from "next/link"
+import { sections } from "@/content"
+import { Gallery } from "@/components/Gallery"
+import { ItemList } from "@/components/ItemList"
+import { DetailListScrollSection } from "@/components/DetailListScrollSection"
 import { PhotoFan } from "@/components/PhotoFan"
+import { CursorHoverImage } from "@/components/CursorHoverImage"
 
 const ALANA_PHOTOS = [
   "/images/alana/2.jpg",
@@ -9,12 +14,67 @@ const ALANA_PHOTOS = [
 
 export default function Home() {
   return (
-    <div className="px-12 pt-12 flex flex-col h-full relative">
-<p style={{ fontSize: 22, letterSpacing: "-0.05em", lineHeight: 1.9, position: "relative", zIndex: 1, fontFamily: "var(--font-sono)" }} className="text-stone-900">Heya! I'm Alana. I love bringing people together and finding joy in the small details of life. Right now, I design for transparent health insurance at <Link href="https://yuzu.health/" target="_blank" rel="noopener noreferrer" className="themed-link">Yuzu</Link>, host whimsical events, and <Link href="https://alanawu.substack.com/" target="_blank" rel="noopener noreferrer" className="themed-link">collect observations</Link> on day to day life. Next, I'm excited for blindfolded dinners, city wide hide & seek, and paint brush dueling. You can spot me <span className="themed-link photo-hover">cooking with friends{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/alana/cooking.jpg" alt="" className="photo-hover-img photo-hover-img--lg" /></span>, going on <span className="themed-link photo-hover">long walks{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/alana/walks.jpg" alt="" className="photo-hover-img" /></span> without my phone, or <span className="themed-link photo-hover">painting random objects{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/alana/painting.jpg" alt="" className="photo-hover-img" /></span> I find on the street.</p>
+    <>
+      {/* ── Home ── */}
+      <section
+        id="home"
+        className="min-h-screen px-12 pt-12 flex flex-col relative"
+        style={{ scrollSnapAlign: "start" }}
+      >
+        <p
+          style={{ fontSize: 22, letterSpacing: "-0.05em", lineHeight: 1.9, position: "relative", zIndex: 1, fontFamily: "var(--font-sono)" }}
+          className="text-stone-900"
+        >
+          Heya! I&apos;m Alana. I love bringing people together and finding joy in the small details of life. Right now, I design for transparent health insurance at{" "}
+          <Link href="https://yuzu.health/" target="_blank" rel="noopener noreferrer" className="themed-link themed-link--solid">Yuzu</Link>,
+          {" "}host whimsical events, and{" "}
+          <Link href="https://alanawu.substack.com/" target="_blank" rel="noopener noreferrer" className="themed-link themed-link--solid">collect observations</Link>
+          {" "}on day to day life. Next, I&apos;m excited for blindfolded dinners, city wide hide &amp; seek, and paint brush dueling. You can spot me{" "}
+          <CursorHoverImage src="/images/alana/cooking.jpg" width={336}>cooking with friends</CursorHoverImage>,
+          {" "}going on{" "}
+          <CursorHoverImage src="/images/alana/walks.jpg">long walks</CursorHoverImage>
+          {" "}without my phone, or{" "}
+          <CursorHoverImage src="/images/alana/painting.jpg">painting random objects</CursorHoverImage>
+          {" "}I find on the street.
+        </p>
 
-      <div className="mt-auto pt-8">
-        <PhotoFan photos={ALANA_PHOTOS} />
-      </div>
-    </div>
+        <div className="mt-auto pt-8 pb-10">
+          <PhotoFan photos={ALANA_PHOTOS} />
+        </div>
+      </section>
+
+      {/* ── All sections ── */}
+      {sections.filter((s) => s.slug !== "").map((section) => (
+        <section
+          key={section.slug}
+          id={section.slug}
+          style={section.contentType !== "detail-list" ? { scrollSnapAlign: "start" } : undefined}
+        >
+          {section.contentType === "detail-list" && (
+            <DetailListScrollSection items={section.items} />
+          )}
+
+          {section.contentType === "gallery" && section.natural && (
+            <div className="p-6">
+              <h2 className="text-lg font-semibold mb-1">{section.label}</h2>
+              <Gallery items={section.items} natural intro={section.intro} introItems={section.introItems} />
+            </div>
+          )}
+
+          {section.contentType === "gallery" && !section.natural && (
+            <div className="p-6 max-w-2xl">
+              <h2 className="text-lg font-semibold mb-1">{section.label}</h2>
+              <Gallery items={section.items} />
+            </div>
+          )}
+
+          {section.contentType === "list" && (
+            <div className="p-6 max-w-2xl">
+              <ItemList items={section.items} />
+            </div>
+          )}
+        </section>
+      ))}
+    </>
   )
 }

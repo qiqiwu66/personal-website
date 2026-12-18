@@ -144,7 +144,7 @@ export function BrushCanvas() {
       {isDrawing && <TrailAnimation key={theme} palette={palette} brushStyle={brushStyle} />}
       <div
         data-no-clear
-        className="shrink-0 w-10 sticky top-0 h-screen z-50 flex flex-col items-center border-l"
+        className="fixed right-0 top-0 w-10 h-screen z-50 flex flex-col items-center border-l"
         style={{
           backgroundColor: "var(--background)",
           borderColor: "var(--border)",
