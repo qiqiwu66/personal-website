@@ -2,7 +2,12 @@
 
 import { useEffect, useRef } from "react"
 
-const THRESHOLD = 150
+const THRESHOLD = 300
+const SNAP_DURATION = 650 // ms
+
+function easeInOutSine(t: number) {
+  return -(Math.cos(Math.PI * t) - 1) / 2
+}
 
 function getSnapPoints(main: HTMLElement) {
   return Array.from(document.querySelectorAll<HTMLElement>("[style*='scroll-snap-align']"))
@@ -12,12 +17,35 @@ function getSnapPoints(main: HTMLElement) {
 
 export function ScrollSnapper() {
   const isSnapping = useRef(false)
-  const gestureStartY = useRef(0)
-  const inGesture = useRef(false)
+  const rafId = useRef<number | null>(null)
 
   useEffect(() => {
     const main = document.querySelector<HTMLElement>("main")
     if (!main) return
+
+    const snap = (targetTop: number) => {
+      if (rafId.current !== null) cancelAnimationFrame(rafId.current)
+      isSnapping.current = true
+
+      const startTop = main.scrollTop
+      const distance = targetTop - startTop
+      const startTime = performance.now()
+
+      const frame = (now: number) => {
+        const elapsed = now - startTime
+        const progress = Math.min(elapsed / SNAP_DURATION, 1)
+        main.scrollTop = startTop + distance * easeInOutSine(progress)
+
+        if (progress < 1) {
+          rafId.current = requestAnimationFrame(frame)
+        } else {
+          rafId.current = null
+          isSnapping.current = false
+        }
+      }
+
+      rafId.current = requestAnimationFrame(frame)
+    }
 
     const doSnap = () => {
       if (isSnapping.current) return
@@ -27,51 +55,24 @@ export function ScrollSnapper() {
       const points = getSnapPoints(main)
       if (!points.length) return
 
-      const movingDown = scrollY >= gestureStartY.current
-
-      const above = [...points].reverse().find((p) => p.top <= scrollY + 10)
       const below = points.find((p) => p.top > scrollY + 10)
+      if (!below) return
 
-      let target: { el: HTMLElement } | undefined
-
-      if (movingDown && below && vh - (below.top - scrollY) >= THRESHOLD) {
-        target = below
-      } else if (!movingDown && above && below && below.top - scrollY >= THRESHOLD) {
-        target = above
-      } else {
-        if (above && below) {
-          target = scrollY - above.top <= below.top - scrollY ? above : below
-        } else {
-          target = above ?? below
-        }
-      }
-
-      if (target) {
-        isSnapping.current = true
-        target.el.scrollIntoView({ behavior: "smooth", block: "start" })
-        setTimeout(() => { isSnapping.current = false }, 800)
-      }
-    }
-
-    const onScroll = () => {
-      if (!inGesture.current && !isSnapping.current) {
-        gestureStartY.current = main.scrollTop
-        inGesture.current = true
+      const belowShowing = vh - (below.top - scrollY)
+      if (belowShowing >= THRESHOLD) {
+        snap(below.top)
       }
     }
 
     const onScrollEnd = () => {
-      inGesture.current = false
-      doSnap()
+      if (!isSnapping.current) doSnap()
     }
-
-    main.addEventListener("scroll", onScroll, { passive: true })
 
     if ("onscrollend" in main) {
       main.addEventListener("scrollend", onScrollEnd)
       return () => {
-        main.removeEventListener("scroll", onScroll)
         main.removeEventListener("scrollend", onScrollEnd)
+        if (rafId.current !== null) cancelAnimationFrame(rafId.current)
       }
     } else {
       let timer: ReturnType<typeof setTimeout>
@@ -81,9 +82,9 @@ export function ScrollSnapper() {
       }
       main.addEventListener("scroll", debounced, { passive: true })
       return () => {
-        main.removeEventListener("scroll", onScroll)
         main.removeEventListener("scroll", debounced)
         clearTimeout(timer)
+        if (rafId.current !== null) cancelAnimationFrame(rafId.current)
       }
     }
   }, [])
