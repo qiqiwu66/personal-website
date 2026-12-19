@@ -18,18 +18,17 @@ export default function Home() {
       {/* ── Home ── */}
       <section
         id="home"
-        className="min-h-screen px-12 pt-12 flex flex-col relative"
+        className="min-h-screen px-5 pt-8 md:px-12 md:pt-12 flex flex-col relative"
         style={{ scrollSnapAlign: "start" }}
       >
-        <p
-          style={{ fontSize: 22, letterSpacing: "-0.05em", lineHeight: 1.9, position: "relative", zIndex: 1, fontFamily: "var(--font-sono)" }}
-          className="text-stone-900"
-        >
+        <p style={{ letterSpacing: "-0.05em", lineHeight: 1.9, position: "relative", zIndex: 1, fontFamily: "var(--font-sono)" }} className="text-stone-900 text-[17px] md:text-[22px]">
           Heya! I&apos;m Alana. I love bringing people together and finding joy in the small details of life. Right now, I design for transparent health insurance at{" "}
           <Link href="https://yuzu.health/" target="_blank" rel="noopener noreferrer" className="themed-link themed-link--solid">Yuzu</Link>,
           {" "}host whimsical events, and{" "}
           <Link href="https://alanawu.substack.com/" target="_blank" rel="noopener noreferrer" className="themed-link themed-link--solid">collect observations</Link>
-          {" "}on day to day life. Next, I&apos;m excited for blindfolded dinners, city wide hide &amp; seek, and paint brush dueling. You can spot me{" "}
+          {" "}on day to day life.
+          <br className="md:hidden" />
+          {" "}Next, I&apos;m excited for blindfolded dinners, city wide hide &amp; seek, and paint brush dueling. You can spot me{" "}
           <CursorHoverImage src="/images/alana/cooking.jpg" width={336}>cooking with friends</CursorHoverImage>,
           {" "}going on{" "}
           <CursorHoverImage src="/images/alana/walks.jpg">long walks</CursorHoverImage>
@@ -51,25 +50,25 @@ export default function Home() {
           style={section.contentType !== "detail-list" ? { scrollSnapAlign: "start" } : undefined}
         >
           {section.contentType === "detail-list" && (
-            <DetailListScrollSection items={section.items} />
+            <DetailListScrollSection label={section.label} items={section.items} />
           )}
 
           {section.contentType === "gallery" && section.natural && (
-            <div className="p-6">
+            <div className="p-4 md:p-6">
               <h2 className="text-lg font-semibold mb-1">{section.label}</h2>
               <Gallery items={section.items} natural intro={section.intro} introItems={section.introItems} />
             </div>
           )}
 
           {section.contentType === "gallery" && !section.natural && (
-            <div className="p-6 max-w-2xl">
+            <div className="p-4 md:p-6 max-w-2xl">
               <h2 className="text-lg font-semibold mb-1">{section.label}</h2>
               <Gallery items={section.items} />
             </div>
           )}
 
           {section.contentType === "list" && (
-            <div className="p-6 max-w-2xl">
+            <div className="p-4 md:p-6 max-w-2xl">
               <ItemList items={section.items} />
             </div>
           )}
