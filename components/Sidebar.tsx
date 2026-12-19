@@ -39,7 +39,7 @@ export function Sidebar() {
 
   return (
     <nav
-      className="shrink-0 md:w-56 md:h-screen md:fixed md:left-0 md:top-0 md:overflow-y-auto md:border-r flex flex-col py-6 px-3 z-[3]"
+      className="hidden md:flex shrink-0 md:w-56 md:h-screen md:fixed md:left-0 md:top-0 md:overflow-y-auto md:border-r flex-col py-6 px-3 z-[3]"
       style={{ borderColor: "var(--border)" }}
     >
       <div className="mb-4 px-2">
@@ -51,8 +51,8 @@ export function Sidebar() {
           }
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/wu-logo.png" alt="吴" className="w-7 h-7 object-contain rounded-[var(--radius)]" />
-          <span className="text-sm font-medium tracking-tight">Alana Wu</span>
+          <img src="/wu-logo.png" alt="吴" className="w-7 h-7 object-contain rounded-[5px]" />
+          <span className="text-base font-medium tracking-tight">Alana Wu</span>
         </button>
       </div>
 
