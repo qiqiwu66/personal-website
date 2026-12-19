@@ -23,6 +23,16 @@ export const metadata: Metadata = {
   title: "Alana Wu",
   description: "Personal site",
   icons: { icon: "/wu-logo.png" },
+  metadataBase: new URL(process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
+  openGraph: {
+    title: "Alana Wu",
+    description: "Personal site",
+    images: [{ url: "/images/alana/1.jpeg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/images/alana/1.jpeg"],
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
