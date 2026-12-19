@@ -62,7 +62,7 @@ const TOOL_OPTIONS: { id: UIMode; label: string; icon: React.ReactNode }[] = [
     id: "pencil",
     label: "Pencil",
     icon: (
-      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <g transform="rotate(45 7 7)">
           <path d="M5.6 10 V0.6 A1.4 1.4 0 0 1 8.4 0.6 V10 L7 14 Z" />
           <path d="M5.6 2.6 H8.4" />
@@ -75,7 +75,7 @@ const TOOL_OPTIONS: { id: UIMode; label: string; icon: React.ReactNode }[] = [
     id: "marker",
     label: "Marker",
     icon: (
-      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <g transform="rotate(45 7 7)">
           <path d="M5.2 8 V0.6 A1 1 0 0 1 6.2 -0.4 H7.8 A1 1 0 0 1 8.8 0.6 V8 Z" />
           <path d="M5.2 2.4 H8.8" />
@@ -89,7 +89,7 @@ const TOOL_OPTIONS: { id: UIMode; label: string; icon: React.ReactNode }[] = [
     id: "wide",
     label: "Thin brush",
     icon: (
-      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <g transform="rotate(45 7 7)">
           <path d="M6.1 4.6 L6.3 -0.6 A0.7 0.7 0 0 1 7.7 -0.6 L7.9 4.6" />
           <path d="M5.6 4.6 H8.4 V7.8 H5.6 Z" />
@@ -102,7 +102,7 @@ const TOOL_OPTIONS: { id: UIMode; label: string; icon: React.ReactNode }[] = [
     id: "brush",
     label: "Thick brush",
     icon: (
-      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <g transform="rotate(45 7 7)">
           <path d="M6 4.4 L6.25 -0.6 A0.75 0.75 0 0 1 7.75 -0.6 L8 4.4" />
           <path d="M4.4 4.4 H9.6 V7 H4.4 Z" />

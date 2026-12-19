@@ -18,7 +18,7 @@ export default function Home() {
       {/* ── Home ── */}
       <section
         id="home"
-        className="min-h-screen px-5 pt-8 md:px-12 md:pt-12 flex flex-col relative"
+        className="min-h-[calc(100vh+24px)] px-5 pt-8 md:px-12 md:pt-12 flex flex-col relative"
         style={{ scrollSnapAlign: "start" }}
       >
         <p style={{ letterSpacing: "-0.05em", lineHeight: 1.9, position: "relative", zIndex: 1, fontFamily: "var(--font-sono)" }} className="text-stone-900 text-[17px] md:text-[22px]">
@@ -27,13 +27,12 @@ export default function Home() {
           {" "}host whimsical events, and{" "}
           <Link href="https://alanawu.substack.com/" target="_blank" rel="noopener noreferrer" className="themed-link themed-link--solid">collect observations</Link>
           {" "}on day to day life.
-          <span className="md:hidden block mt-[1em]" />
-          Next, I&apos;m excited for blindfolded dinners, city wide hide &amp; seek, and paint brush dueling. You can spot me{" "}
-          <CursorHoverImage src="/images/alana/cooking.jpg" width={336}>cooking with friends</CursorHoverImage>,
+          <span className="md:hidden block mt-[1em]" />{" "}Next, I&apos;m excited for blindfolded dinners, city wide hide &amp; seek, and paint brush dueling. You can spot me{" "}
+          <CursorHoverImage src="/images/alana/cooking.jpg" width={336} variant={4}>cooking with friends</CursorHoverImage>,
           {" "}going on{" "}
-          <CursorHoverImage src="/images/alana/walks.jpg">long walks</CursorHoverImage>
+          <CursorHoverImage src="/images/alana/walks.jpg" cropY={24} variant={5}>long walks</CursorHoverImage>
           {" "}without my phone, or{" "}
-          <CursorHoverImage src="/images/alana/painting.jpg">painting random objects</CursorHoverImage>
+          <CursorHoverImage src="/images/alana/painting.jpg" cropY={24} variant={3}>painting random objects</CursorHoverImage>
           {" "}I find on the street.
         </p>
 
