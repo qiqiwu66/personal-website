@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { createPortal } from "react-dom"
 import { GalleryItem } from "@/content"
 
 function splitColumnsWithIndex<T>(items: T[], cols: number): Array<Array<{ item: T; idx: number }>> {
@@ -37,7 +38,7 @@ function Lightbox({
 
   const item = items[current]
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center"
       onClick={onClose}
@@ -56,7 +57,8 @@ function Lightbox({
           <p className="text-caption text-center text-white">{item.caption}</p>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
