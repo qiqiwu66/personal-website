@@ -62,8 +62,12 @@ const TOOL_OPTIONS: { id: UIMode; label: string; icon: React.ReactNode }[] = [
     id: "pencil",
     label: "Pencil",
     icon: (
-      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeLinecap="round">
-        <line x1="3" y1="13" x2="13" y2="3" strokeWidth="1.2" />
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+        <g transform="rotate(45 7 7)">
+          <path d="M5.6 10 V0.6 A1.4 1.4 0 0 1 8.4 0.6 V10 L7 14 Z" />
+          <path d="M5.6 2.6 H8.4" />
+          <path d="M6.4 12.3 H7.6" />
+        </g>
       </svg>
     ),
   },
@@ -71,27 +75,39 @@ const TOOL_OPTIONS: { id: UIMode; label: string; icon: React.ReactNode }[] = [
     id: "marker",
     label: "Marker",
     icon: (
-      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeLinecap="round">
-        <line x1="3" y1="13" x2="13" y2="3" strokeWidth="4" />
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+        <g transform="rotate(45 7 7)">
+          <path d="M5.2 8 V0.6 A1 1 0 0 1 6.2 -0.4 H7.8 A1 1 0 0 1 8.8 0.6 V8 Z" />
+          <path d="M5.2 2.4 H8.8" />
+          <path d="M5.8 8 V10.2 H8.2 V8" />
+          <path d="M5.8 10.2 V13.6 L8.2 12 V10.2" />
+        </g>
       </svg>
     ),
   },
   {
     id: "wide",
-    label: "Brush",
+    label: "Thin brush",
     icon: (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08" />
-        <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1 1 2.65 2.02 5 2.02 3.14 0 5-1.52 5-5.02 0-1.67-1.35-3.04-3-3.04z" />
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+        <g transform="rotate(45 7 7)">
+          <path d="M6.1 4.6 L6.3 -0.6 A0.7 0.7 0 0 1 7.7 -0.6 L7.9 4.6" />
+          <path d="M5.6 4.6 H8.4 V7.8 H5.6 Z" />
+          <path d="M5.6 7.8 C5.6 10.6 6 12.6 7 14.6 C8 12.6 8.4 10.6 8.4 7.8" />
+        </g>
       </svg>
     ),
   },
   {
     id: "brush",
-    label: "Wide brush",
+    label: "Thick brush",
     icon: (
-      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeLinecap="round">
-        <line x1="2" y1="8" x2="14" y2="8" strokeWidth="8" />
+      <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+        <g transform="rotate(45 7 7)">
+          <path d="M6 4.4 L6.25 -0.6 A0.75 0.75 0 0 1 7.75 -0.6 L8 4.4" />
+          <path d="M4.4 4.4 H9.6 V7 H4.4 Z" />
+          <path d="M4.4 7 V11.2 H9.6 V7" />
+        </g>
       </svg>
     ),
   },
@@ -172,16 +188,17 @@ export function BrushCanvas() {
         {/* cursor + drawing tools */}
         <div className="flex flex-col items-center gap-0.5 pt-2">
           {TOOL_OPTIONS.map(({ id, label, icon }) => (
-            <button
-              key={id}
-              data-no-clear
-              onClick={() => setUiMode(id)}
-              title={label}
-              className="w-7 h-7 flex items-center justify-center rounded transition-colors"
-              style={{ color: iconColor(id), backgroundColor: iconBg(id) }}
-            >
-              {icon}
-            </button>
+            <div key={id} className="toolbar-btn">
+              <button
+                data-no-clear
+                onClick={() => setUiMode(id)}
+                className="w-7 h-7 flex items-center justify-center rounded transition-colors"
+                style={{ color: iconColor(id), backgroundColor: iconBg(id) }}
+              >
+                {icon}
+              </button>
+              <span className="toolbar-tooltip">{label}</span>
+            </div>
           ))}
         </div>
       </div>
