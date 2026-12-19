@@ -27,8 +27,8 @@ export default function Home() {
           {" "}host whimsical events, and{" "}
           <Link href="https://alanawu.substack.com/" target="_blank" rel="noopener noreferrer" className="themed-link themed-link--solid">collect observations</Link>
           {" "}on day to day life.
-          <br className="md:hidden" />
-          {" "}Next, I&apos;m excited for blindfolded dinners, city wide hide &amp; seek, and paint brush dueling. You can spot me{" "}
+          <span className="md:hidden block mt-[1em]" />
+          Next, I&apos;m excited for blindfolded dinners, city wide hide &amp; seek, and paint brush dueling. You can spot me{" "}
           <CursorHoverImage src="/images/alana/cooking.jpg" width={336}>cooking with friends</CursorHoverImage>,
           {" "}going on{" "}
           <CursorHoverImage src="/images/alana/walks.jpg">long walks</CursorHoverImage>
