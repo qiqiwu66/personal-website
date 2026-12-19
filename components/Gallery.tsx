@@ -66,7 +66,29 @@ export function Gallery({ items, natural, intro, introItems }: { items: GalleryI
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   if (natural) {
-    const columns = splitColumnsWithIndex(items, 3)
+    const columns2 = splitColumnsWithIndex(items, 2)
+    const columns3 = splitColumnsWithIndex(items, 3)
+
+    const renderColumns = (columns: ReturnType<typeof splitColumnsWithIndex<GalleryItem>>) =>
+      columns.map((col, ci) => (
+        <div key={ci} className="flex-1 flex flex-col gap-3">
+          {col.map(({ item, idx }) => (
+            <div key={idx} className="flex flex-col gap-1.5 cursor-pointer" onClick={() => setLightboxIndex(idx)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.src}
+                alt={item.caption}
+                className="w-full h-auto"
+                onError={(e) => { (e.target as HTMLImageElement).style.display = "none" }}
+              />
+              {item.caption && (
+                <p className="text-caption text-center">{item.caption}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      ))
+
     return (
       <>
         {(intro || introItems) && (
@@ -87,28 +109,8 @@ export function Gallery({ items, natural, intro, introItems }: { items: GalleryI
             )}
           </div>
         )}
-        <div className="flex gap-3">
-          {columns.map((col, ci) => (
-            <div key={ci} className="flex-1 flex flex-col gap-3">
-              {col.map(({ item, idx }) => (
-                <div key={idx} className="flex flex-col gap-1.5 cursor-pointer" onClick={() => setLightboxIndex(idx)}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.src}
-                    alt={item.caption}
-                    className="w-full h-auto"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).style.display = "none"
-                    }}
-                  />
-                  {item.caption && (
-                    <p className="text-caption text-center">{item.caption}</p>
-                  )}
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        <div className="flex md:hidden gap-3">{renderColumns(columns2)}</div>
+        <div className="hidden md:flex gap-3">{renderColumns(columns3)}</div>
         {lightboxIndex !== null && (
           <Lightbox items={items} startIndex={lightboxIndex} onClose={() => setLightboxIndex(null)} />
         )}

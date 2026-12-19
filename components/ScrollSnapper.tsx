@@ -24,6 +24,7 @@ export function ScrollSnapper() {
   const rafId = useRef<number | null>(null)
 
   useEffect(() => {
+    if (!window.matchMedia("(pointer: fine) and (min-width: 768px)").matches) return
     const main = document.querySelector<HTMLElement>("main")
     if (!main) return
 
