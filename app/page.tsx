@@ -50,7 +50,11 @@ export default function Home() {
           style={section.contentType !== "detail-list" ? { scrollSnapAlign: "start" } : undefined}
         >
           {section.contentType === "detail-list" && (
-            <DetailListScrollSection label={section.label} items={section.items} />
+            <DetailListScrollSection
+              label={section.label}
+              items={section.items}
+              maxItems={section.slug === "gathering-people" ? 8 : undefined}
+            />
           )}
 
           {section.contentType === "gallery" && section.natural && (
