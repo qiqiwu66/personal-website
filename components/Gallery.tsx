@@ -97,11 +97,24 @@ export function Gallery({ items, natural, intro, introItems }: { items: GalleryI
               <p key={i} className={i > 0 ? "text-small-muted italic mb-2" : "text-body mb-1"}>{line}</p>
             ))}
             {introItems && (
-              <ul className="space-y-0.5">
-                {introItems.map((item, i) => (
-                  <li key={i} className="text-body-muted">– {item}</li>
-                ))}
-              </ul>
+              <>
+                {/* Mobile: single column */}
+                <ul className="md:hidden space-y-0.5">
+                  {introItems.map((item, i) => (
+                    <li key={i} className="text-body-muted">– {item}</li>
+                  ))}
+                </ul>
+                {/* Desktop: two columns */}
+                <div className="hidden md:flex gap-12">
+                  {[introItems.slice(0, Math.ceil(introItems.length / 2)), introItems.slice(Math.ceil(introItems.length / 2))].map((col, ci) => (
+                    <ul key={ci} className="space-y-0.5">
+                      {col.map((item, i) => (
+                        <li key={i} className="text-body-muted">– {item}</li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              </>
             )}
           </div>
         )}
