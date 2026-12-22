@@ -40,7 +40,7 @@ function Lightbox({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center"
+      className="fixed inset-0 bg-black/90 flex items-center justify-center" style={{ zIndex: 200 }}
       onClick={onClose}
     >
       <div
